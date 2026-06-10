@@ -46,4 +46,4 @@ Thumbs.db
 docker-compose.override.yml
 
 # Bonus CI workflow — keep locally / use after fork; not part of assignment submission
-# .github/workflows/ci.yaml
+.github/workflows/ci.yaml
