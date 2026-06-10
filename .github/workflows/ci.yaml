@@ -39,8 +39,8 @@ jobs:
       - name: Smoke test (live GitHub /octocat)
         run: |
           sleep 3
-          curl -fsS http://localhost:8080/octocat | jq .
-          # curl -s http://localhost:$(PORT)/octocat | jq .
+          # curl -fsS http://localhost:8080/octocat | jq .
+          curl -s http://localhost:$(PORT)/octocat | jq .
 
       - name: Stop container
         if: always()
