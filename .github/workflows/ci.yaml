@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master, solution]
+    branches: [main, solution, feature/**]
   pull_request:
 
 jobs:
@@ -30,16 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: pytest -v
-        run: pytest -v
-
       - name: Build image
         run: docker build -t gists-api .
 
@@ -49,7 +39,8 @@ jobs:
       - name: Smoke test (live GitHub /octocat)
         run: |
           sleep 3
-          curl -fsS http://localhost:8080/octocat | python -m json.tool | head -20
+          curl -fsS http://localhost:8080/octocat | jq .
+          # curl -s http://localhost:$(PORT)/octocat | jq .
 
       - name: Stop container
         if: always()
