@@ -1,0 +1,4 @@
+git checkout main && git pull origin main
+git checkout -b feature/demo-pr-ci
+# tiny change → git add . && git commit -m "Demo PR"
+git push -u origin feature/demo-pr-ci
