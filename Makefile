@@ -40,7 +40,7 @@ venv:
 install:
 	pip install -r requirements.txt
 
-test:mak
+test:
 	pytest -v
 
 run:
