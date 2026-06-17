@@ -36,11 +36,12 @@ jobs:
       - name: Run container
         run: docker run -d --name gists-api -p 8080:8080 gists-api
 
-      - name: Smoke test (live GitHub /octocat)
+      - name: Smoke test
         run: |
           sleep 3
-          # curl -fsS http://localhost:8080/octocat | jq .
-          curl -s http://localhost:$(PORT)/octocat | jq .
+          curl -fsS http://localhost:8080/health
+          curl -fsS http://localhost:8080/metrics | grep -q http_requests_total
+          curl -fsS http://localhost:8080/octocat | jq .
 
       - name: Stop container
         if: always()

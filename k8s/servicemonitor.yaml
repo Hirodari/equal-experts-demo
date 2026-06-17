@@ -1,0 +1,21 @@
+# Optional: use when Prometheus Operator is installed (e.g. kube-prometheus-stack).
+# ServiceMonitor is the "modern" CRD-based way to declare scrape targets.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: gists-api
+  namespace: gists
+  labels:
+    app: gists-api
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: gists-api
+  namespaceSelector:
+    matchNames:
+      - gists
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s

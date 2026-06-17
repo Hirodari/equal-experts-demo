@@ -41,3 +41,17 @@ def test_github_error(client):
 
     assert response.status_code == 502
     assert response.get_json() == {"error": "Failed to fetch gists from GitHub"}
+
+
+def test_health(client):
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
+def test_metrics(client):
+    response = client.get("/metrics")
+
+    assert response.status_code == 200
+    assert "http_requests_total" in response.get_data(as_text=True)
